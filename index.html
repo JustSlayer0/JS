@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Editing and thumbnail portfolio</title>
+<meta name="claude:search" content="A video editor's portfolio with separate pages for news edits, stream highlights, gaming and raw shorts, thumbnails, channel growth and pricing. Minimal layout with a gallery of video cards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: slim header, one view per editing style, grids by aspect ratio */
+:root{--bg:#f7f8fa;--card:#fff;--fg:#14161a;--mute:#5d6470;--line:#e2e5ea;--accent:#d93a2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#171a20;--fg:#eef0f3;--mute:#9aa1ad;--line:#272b33;--accent:#ff6152;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#171a20;--fg:#eef0f3;--mute:#9aa1ad;--line:#272b33;--accent:#ff6152;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding-inline:20px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.02em}h2{font-size:1.7rem}h3{font-size:1.05rem}
+a{color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:16px}
+.brand{font:700 1.1rem "Space Grotesk",sans-serif;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem}
+nav a{text-decoration:none;color:var(--mute);padding-block:2px;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--fg);border-color:var(--accent)}
+main{min-height:60vh}main .wrap{padding-block:48px}
+.lead{color:var(--mute);max-width:60ch;margin:12px 0 28px}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--fg);border-radius:6px;padding:9px 18px;font-weight:500;margin-right:8px}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.sec{margin-top:56px}.sec>h2{margin-bottom:18px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.grid.tall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.vid{text-decoration:none;display:block}
+.frame{position:relative;aspect-ratio:16/9;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.tall .frame{aspect-ratio:9/16}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.play::after{content:"";border-left:13px solid #fff;border-block:8px solid transparent;margin-left:4px}
+.vid p{margin:8px 0 0;font-size:.9rem;font-weight:500}.vid small{color:var(--mute);font-weight:400;display:block}
+.thumb{padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%}
+.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p{margin:0;color:var(--mute)}.card .btn{margin:auto 0 0;text-align:center}
+.price{font:700 1.6rem "Space Grotesk",sans-serif;color:var(--fg)!important}
+ul.plain{list-style:none;margin:0;padding:0;color:var(--mute)}
+.stat{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid var(--line);padding-top:10px;font-variant-numeric:tabular-nums}
+.stat b{font-weight:600}.up{color:var(--accent);font-weight:600}
+.bar{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mute)}.bar i.now{background:var(--accent)}
+.note{font-size:.85rem;color:var(--mute);margin-top:18px}
+dialog{border:0;padding:0;background:none;max-width:min(960px,94vw)}dialog img{width:100%;border-radius:8px;display:block}dialog::backdrop{background:rgba(0,0,0,.85)}
+footer{border-top:1px solid var(--line)}footer .wrap{padding-block:28px;color:var(--mute);font-size:.9rem}
+</style>
+
+<header><div class="wrap"><a class="brand" href="#home"></a><nav></nav></div></header>
+<main><div class="wrap"></div></main>
+<footer><div class="wrap"></div></footer>
+<dialog><img alt=""></dialog>
+
+<script>
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const ME={
+  name:"Krishna Makkar",
+  email:"krishnamakkar58@gmail.com",
+  discord:"slayer061155",
+  instagram:"notlslayer1",
+  community:"https://discord.gg/Ge7Rnfeq85"
+};
+/* Growth: add before/after numbers from YouTube Studio. from/to are dates. */
+const CHANNELS=[
+ {name:"crispyfox",url:"https://www.youtube.com/@crispyfoxx",about:"Gaming news"},
+ {name:"JerryVirus",url:"https://www.youtube.com/@JerryVirus",about:"Gaming streams: GTA V RP, BGMI and FPS"},
+ {name:"Harsha",url:"https://www.youtube.com/@okayharshaa",about:"Gaming and lifestyle"},
+ {name:"Knockback",url:"https://www.youtube.com/@Knockbackkk",about:"YouTube channel"},
+ {name:"Zver",url:"https://www.youtube.com/@ZverMind",about:"Science, humans and technology",
+  from:"18 Jul 2026",to:"12 Dec 2026",stats:[["Subscribers",265000,337953],["Total views",860000000,1070254641],["Videos",279,343]]}
+];
+/* ================================== */
+const STYLES={
+ news:["News videos","Gaming news and commentary edits.",false,"nkoGjwp5qdA ysME_CDsntc gta5ZT2MYd8 OPDv59eHirI c3sEi8Nr18M","News edit"],
+ streams:["Stream highlights","The best moments from live streams, cut into one watchable video.",false,"keqKvO_gWgM nCKBF1dBuHk","Stream highlight"],
+ "gaming-shorts":["Gaming highlight shorts","Vertical edits of gaming moments.",true,"793Pbl-NAgs JZB7vxqO76Q","Gaming short"],
+ "raw-shorts":["Raw gaming shorts","Lightly edited clips that let the gameplay carry the moment.",true,"fwtSDy5mYuU LnrKOdiQGiU QznknamqVB4 AumvdwwF1B4 w09eMf0wPaY","Raw short"],
+ "other-shorts":["Other shorts","Short-form work outside gaming highlights.",true,"yQCePNFa1-0 gc0_1OAV78M 3Lcb1Ne3lzA sUP0eOmeRMI OdhLCnkCFH0","Short"]
+};
+const THUMBS={"News and commentary":[["bio","The Fall of BioWare"],["eu","Ownership is a lie"],["news","Crispy Friday news roundup"],["gta4b","GTA VI all night"],["rage","Rage bait"]],
+ "Gaming and streams":[["hy2","Hytale episode 2"],["hy3","Hytale episode 3"],["dig","Digging game"],["hdmech","Helldivers 2: Mecha Democracy"],["hdret","Helldivers 2 live stream"],["val1","Valorant live"],["val2","Valorant stream"]],
+ "Minecraft and music edits":[["pvp1","Best PvP packs"],["pvp2","Best pack 1.21.11"],["love","Love, a Minecraft edit"],["her","Her, a Minecraft edit"]]};
+const PAGES={home:"Home",news:"News",streams:"Streams","gaming-shorts":"Gaming shorts","raw-shorts":"Raw shorts","other-shorts":"Other shorts",thumbnails:"Thumbnails",growth:"Growth",pricing:"Pricing",contact:"Contact"};
+
+const $=s=>document.querySelector(s);
+function videos(key,limit){
+  const [,,tall,ids,label]=STYLES[key];
+  return `<div class="grid ${tall?"tall":""}">`+ids.split(" ").slice(0,limit).map((id,i)=>
+   `<a class="vid" target="_blank" rel="noopener" href="https://${tall?"youtube.com/shorts/":"youtu.be/"}${id}"><div class="frame"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" onerror="this.remove()"><span class="play"></span></div><p>${label} ${i+1}<small>Watch on YouTube</small></p></a>`).join("")+"</div>";
+}
+const thumbs=list=>`<div class="grid">`+list.map(([f,t])=>`<button class="thumb" aria-label="Enlarge: ${t}"><img loading="lazy" src="img/${f}.jpg" alt="${t}"></button>`).join("")+"</div>";
+const fmt=n=>n>=1e9?(n/1e9).toFixed(2)+"B":n>=1e6?Math.round(n/1e6)+"M":n>=1e4?Math.round(n/1e3)+"K":String(n);
+function channels(){
+ return `<div class="grid">`+CHANNELS.map(c=>`<div class="card"><h3>${c.name}</h3><p>${c.about}</p>`+
+  (c.stats?`<p>${c.from} to ${c.to}</p>`+c.stats.map(([k,a,b])=>`<div class="stat"><span>${k}: ${fmt(a)} → <b>${fmt(b)}</b></span><span class="up">+${((b-a)/a*100).toFixed(0)}%</span><div class="bar"><i style="width:${a/b*100}%"></i></div><div class="bar"><i class="now" style="width:100%"></i></div></div>`).join(""):`<p>Growth figures available on request.</p>`)+
+  `<a class="btn" target="_blank" rel="noopener" href="${c.url}">Visit channel</a></div>`).join("")+"</div>";
+}
+function pricing(){
+ const P=[["Long-form edit","long","News videos and commentary",["Cuts and pacing","Captions, graphics and sound"]],
+  ["Short","short","Gaming, raw and other shorts",["Vertical 9:16 framing","Captions"]],
+  ["Thumbnail","thumb","One custom 16:9 thumbnail",["Layout and title text","Character cut-outs and effects"]],
+  ["Stream highlights","stream","One video from a live stream",["Picking the best moments","Editing into one video"]]];
+ return `<div class="grid">`+P.map(([n,k,d,l])=>`<div class="card"><h3>${n}</h3><p>${d}</p><ul class="plain">${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")+`</div>`+sec("DM me for a quote",`<p class="lead">Send your footage length, deadline and a reference video.</p>`+contacts());
+}
+function contacts(){
+  const link=(u,t)=>`<a target="_blank" rel="noopener" href="${u}">${t}</a>`;
+  return `<div class="grid">`+[["Email",link("https://mail.google.com/mail/?view=cm&to="+ME.email,ME.email)],
+    ["Discord",ME.discord],
+    ["Instagram",link("https://www.instagram.com/"+ME.instagram+"/","@"+ME.instagram)],
+    ["Discord community",link(ME.community,ME.community.replace("https://",""))]]
+   .map(([t,v])=>`<div class="card"><h3>${t}</h3><p style="overflow-wrap:anywhere;user-select:all">${v}</p></div>`).join("")+"</div>";
+}
+const head=(t,d)=>`<h1>${t}</h1><p class="lead">${d}</p>`;
+const sec=(t,h)=>`<section class="sec"><h2>${t}</h2>${h}</section>`;
+function render(){
+  const k=PAGES[location.hash.slice(1)]?location.hash.slice(1):"home";
+  let h;
+  if(k==="home") h=head("Video edits and thumbnails for gaming creators","News videos, stream highlights, shorts and thumbnails, edited to keep people watching.")+
+    `<a class="btn solid" href="#news">See the work</a><a class="btn" href="#pricing">Pricing</a>`+
+    sec("Selected thumbnails",thumbs([["eu","Ownership is a lie"],["hy3","Hytale episode 3"],["love","Love, a Minecraft edit"],["hdmech","Helldivers 2"],["val1","Valorant live"],["pvp2","Best pack"]]))+
+    sec("Stream highlights",videos("streams"))+sec("Channels I've worked with",channels());
+  else if(STYLES[k]) h=head(STYLES[k][0],STYLES[k][1])+videos(k);
+  else if(k==="thumbnails") h=head("Thumbnails","Select any thumbnail to see it larger.")+Object.entries(THUMBS).map(([t,l])=>sec(t,thumbs(l))).join("");
+  else if(k==="growth") h=head("Channel growth","The creators I've worked with and how their channels have moved.")+channels()+`<p class="note">Figures are public, rounded channel totals from SocialCounts for the dates shown. They reflect the whole channel, not only the videos I edited.</p>`;
+  else if(k==="contact") h=head("Contact","Message me on whichever suits you.")+contacts();
+  else h=head("Pricing","Pricing is discussed in DMs. It depends on length and complexity.")+pricing();
+  $("main .wrap").innerHTML=h;
+  $("nav").innerHTML=Object.entries(PAGES).map(([p,n])=>`<a href="#${p}" ${p===k?'aria-current="page"':""}>${n}</a>`).join("");
+  scrollTo(0,0);
+}
+$(".brand").textContent=ME.name;
+$("footer .wrap").textContent=ME.email+" · Discord: "+ME.discord+" · Instagram: @"+ME.instagram;
+addEventListener("hashchange",render);render();
+const dlg=$("dialog");
+document.addEventListener("click",e=>{const t=e.target.closest(".thumb");if(t){const i=t.querySelector("img");Object.assign(dlg.querySelector("img"),{src:i.src,alt:i.alt});dlg.showModal()}else if(dlg.open)dlg.close()});
+</script>
+
+</body></html>
